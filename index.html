@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Your Name] | [Your Technology Program] Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#16202e;--muted:#566275;--line:#d9dee6;--accent:#0b6e8f;--accent-ink:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#10161f;--surface:#171f2b;--ink:#e8edf3;--muted:#9aa7b8;--line:#2a3545;--accent:#4cc3e6;--accent-ink:#06222c}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Public Sans",system-ui,sans-serif}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.layout{display:grid;grid-template-columns:300px 1fr;max-width:1100px;margin:0 auto}
+aside{position:sticky;top:0;align-self:start;height:100vh;padding:3rem 2rem;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:1.5rem}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.1;margin:0}
+h1{font-size:2.6rem;font-weight:800}
+.program{color:var(--muted);margin:.25rem 0 0}
+nav{display:flex;flex-direction:column;gap:.35rem}
+nav a{color:var(--ink);text-decoration:none;padding:.35rem .75rem;border-left:3px solid var(--line);font-weight:500}
+nav a:hover{border-color:var(--accent);color:var(--accent)}
+main{padding:3rem 2.5rem 5rem}
+section{padding:0 0 3.5rem;max-width:68ch}
+h2{font-size:1.9rem;font-weight:600;margin-bottom:1.1rem}
+.photo{width:120px;height:120px;border-radius:50%;object-fit:cover;background:var(--line)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:.6rem 1.1rem;border-radius:6px;text-decoration:none;font-weight:600}
+.btn.alt{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.row{display:flex;gap:.75rem;flex-wrap:wrap;margin:1rem 0}
+iframe{width:100%;height:560px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.project{padding:1.25rem 0;border-top:1px solid var(--line)}
+.project h3{font-size:1.3rem;margin-bottom:.4rem}
+.stack{color:var(--muted);font-size:.95rem;margin:.4rem 0}
+.item{padding:.9rem 0;border-top:1px solid var(--line)}
+.item strong{display:block}
+.item span{color:var(--muted);font-size:.95rem}
+h3.group{font-size:1.15rem;margin:2rem 0 .5rem}
+.note{color:var(--muted);font-size:.95rem}
+@media (max-width:820px){
+.layout{grid-template-columns:1fr}
+aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:2rem 1.25rem}
+nav{flex-direction:row;flex-wrap:wrap}
+nav a{border-left:0;border-bottom:3px solid var(--line)}
+main{padding:2rem 1.25rem 4rem}
+h1{font-size:2.1rem}iframe{height:420px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <img class="photo" src="photo.jpg" alt="Portrait of [Your Name]" onerror="this.style.display='none'">
+  <div>
+    <h1>[Your Name]</h1>
+    <p class="program">[Your Technology Program], [College Name]</p>
+  </div>
+  <nav aria-label="Portfolio sections">
+    <a href="#about">About</a>
+    <a href="#resume">Resume</a>
+    <a href="#work">Work samples</a>
+    <a href="#education">Education &amp; awards</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</aside>
+
+<main>
+<section id="about">
+  <h2>About me</h2>
+  <p>I’m a [year] student in [Your Technology Program] at [College Name], graduating in [month, year]. I’m focused on [your area, e.g. web development, networking, cybersecurity, data analysis].</p>
+  <p>Through coursework and projects I’ve built skills in [skill 1], [skill 2], and [skill 3]. I enjoy [what you like about the field] and I’m looking for [co-op / internship / entry-level role] in [industry or job title].</p>
+  <p>Outside of class, I [one relevant interest, club, or personal project].</p>
+</section>
+
+<section id="resume">
+  <h2>Resume</h2>
+  <div class="row">
+    <a class="btn" href="resume.pdf" download>Download resume (PDF)</a>
+    <a class="btn alt" href="resume.pdf" target="_blank" rel="noopener">Open in new tab</a>
+  </div>
+  <iframe src="resume.pdf" title="Resume of [Your Name]"></iframe>
+  <p class="note">If the preview doesn’t load, use the download button above.</p>
+</section>
+
+<section id="work">
+  <h2>Work samples</h2>
+  <p>My code and projects are on GitHub: <a href="https://github.com/[your-username]" target="_blank" rel="noopener">github.com/[your-username]</a>.</p>
+
+  <div class="project">
+    <h3>[Project name 1]</h3>
+    <p>[Two sentences: what it does, what problem it solves, and your role.]</p>
+    <p class="stack">Built with: [Python, HTML/CSS, SQL, etc.]</p>
+    <a href="https://github.com/[your-username]/[repo-1]" target="_blank" rel="noopener">View code</a> |
+    <a href="[live-demo-url]" target="_blank" rel="noopener">Live demo</a>
+  </div>
+
+  <div class="project">
+    <h3>[Project name 2]</h3>
+    <p>[Two sentences describing the project and what you learned.]</p>
+    <p class="stack">Built with: [technologies]</p>
+    <a href="https://github.com/[your-username]/[repo-2]" target="_blank" rel="noopener">View code</a>
+  </div>
+
+  <div class="project">
+    <h3>[Project name 3]</h3>
+    <p>[Two sentences describing the project.]</p>
+    <p class="stack">Built with: [technologies]</p>
+    <a href="https://github.com/[your-username]/[repo-3]" target="_blank" rel="noopener">View code</a>
+  </div>
+</section>
+
+<section id="education">
+  <h2>Education &amp; acknowledgements</h2>
+
+  <h3 class="group">Diploma / degree</h3>
+  <div class="item"><strong>[Diploma or degree name]</strong><span>[College Name], [expected graduation date]</span></div>
+
+  <h3 class="group">Certificates</h3>
+  <div class="item"><strong>[Certificate name]</strong><span>[Issuer], [date] | <a href="[certificate-link]" target="_blank" rel="noopener">View</a></span></div>
+  <div class="item"><strong>[Certificate name]</strong><span>[Issuer], [date] | <a href="[certificate-link]" target="_blank" rel="noopener">View</a></span></div>
+
+  <h3 class="group">Academic awards</h3>
+  <div class="item"><strong>[Award name, e.g. Dean’s Honour List]</strong><span>[Term or year]</span></div>
+
+  <h3 class="group">Transcript</h3>
+  <div class="item"><strong>Unofficial transcript</strong><span><a href="[google-drive-view-link]" target="_blank" rel="noopener">View transcript (PDF)</a></span></div>
+
+  <h3 class="group">Letters of recommendation</h3>
+  <div class="item"><strong>[Referee name], [title, organization]</strong><span><a href="[google-drive-view-link]" target="_blank" rel="noopener">Read letter (PDF)</a></span></div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: <a href="mailto:[your-email]">[your-email]</a></p>
+  <p>GitHub: <a href="https://github.com/[your-username]" target="_blank" rel="noopener">github.com/[your-username]</a></p>
+  <p>LinkedIn: <a href="https://www.linkedin.com/in/[your-profile]" target="_blank" rel="noopener">linkedin.com/in/[your-profile]</a></p>
+</section>
+</main>
+</div>
+</body>
+</html>
