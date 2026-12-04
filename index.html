@@ -48,9 +48,38 @@ nav a{border-left:0;border-bottom:3px solid var(--line)}
 main{padding:2rem 1.25rem 4rem}
 h1{font-size:2.1rem}iframe{height:420px}
 }
+
+/* ---- background, motion, polish ---- */
+:root{--hue:200;--accent:hsl(var(--hue) 75% 36%);--glass:color-mix(in srgb,var(--surface) 72%,transparent)}
+@media (prefers-color-scheme:dark){:root{--accent:hsl(var(--hue) 80% 66%);--glass:color-mix(in srgb,var(--surface) 68%,transparent)}}
+body{position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60vmax 50vmax at 85% 8%,hsl(var(--hue) 85% 60%/.22),transparent 60%),radial-gradient(55vmax 45vmax at 5% 95%,hsl(calc(var(--hue) + 60) 85% 60%/.18),transparent 60%)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;z-index:50;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--accent),hsl(calc(var(--hue) + 60) 80% 60%))}
+aside{background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+aside>*{animation:rise .8s both}
+aside>:nth-child(2){animation-delay:.12s}aside>:nth-child(3){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+h1{background:linear-gradient(100deg,var(--ink) 35%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.photo{box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--accent)}
+nav a{transition:color .2s,border-color .2s,background .2s}
+nav a.active{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+section{background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:2rem 2rem 1.6rem;margin-bottom:2rem;max-width:72ch}
+h2::after{content:"";display:block;width:56px;height:4px;margin-top:.6rem;border-radius:2px;background:var(--accent)}
+.btn{transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px var(--accent)}
+.project:hover,.item:hover{border-top-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease var(--d,0s),transform .7s ease var(--d,0s),background .25s,border-color .25s}
+.reveal.in{opacity:1;transform:none}
+.reveal h2::after{width:0;transition:width .8s ease .25s}
+.reveal.in h2::after{width:56px}
+@media (max-width:820px){section{padding:1.4rem 1.2rem 1rem}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.reveal h2::after{width:56px}aside>*{animation:none}#bar{display:none}}
 </style>
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="bar" aria-hidden="true"></div>
 <div class="layout">
 <aside>
   <img class="photo" src="Image.jpg" alt="Portrait of Bishesh Khadgi" onerror="this.style.display='none'">
@@ -62,7 +91,7 @@ h1{font-size:2.1rem}iframe{height:420px}
     <a href="#about">About</a>
     <a href="#resume">Resume</a>
     <a href="#work">Work samples</a>
-    <a href="#education">Education &amp; awards</a>
+    <a href="#education">Education &amp; Certifications</a>
     <a href="#contact">Contact</a>
   </nav>
 </aside>
@@ -70,8 +99,9 @@ h1{font-size:2.1rem}iframe{height:420px}
 <main>
 <section id="about">
   <h2>About me</h2>
-  <p>I’m a student in Information Systems Business Analysis at George Brown Polytechnic, graduating in August 2027. I’m focused on analysis and analytics, particularly in Data and Business Analysis.</p>
-  <p>Through coursework and projects I’ve built skills in requirement gathering, project management, and analysis and analytics. I enjoy working with data and informatics and I’m looking for co-op / internship in Business Analysis.</p>
+  <p>I’m a student in Information Systems Business Analysis at George Brown Polytechnic, graduating in August 2027. My focus is data analysis and business analysis, and I’m looking for a co-op or internship in Business Analysis.</p>
+  <p>My coursework and projects have built my skills in requirement gathering, project management, and analytics. I enjoy turning raw data into insights that help people make better decisions.</p>
+  <p>I bring a background in information management and finance, including a Bachelor of Information Management, Data Science with Python training, and experience as an accounting executive and PHP intern. I work with Python, SQL, Pandas, and Excel, and I communicate clearly between technical and business teams.</p>
 </section>
 
 <section id="resume">
@@ -86,7 +116,7 @@ h1{font-size:2.1rem}iframe{height:420px}
 
 <section id="work">
   <h2>Work samples</h2>
-  <p>My code and projects are on <a href="https://github.com/sauron432" target="_blank" rel="noopener">GitHub: </a>.</p>
+  <p>My code and projects are on <a href="https://github.com/sauron432" target="_blank" rel="noopener">GitHub</a>.</p>
 
     <div class="project">
     <h3>RAG Chatbot for Airline Reviews</h3>
@@ -131,11 +161,9 @@ h1{font-size:2.1rem}iframe{height:420px}
 
   <h3 class="group">Diploma / degree</h3>
 
-  <div class="item"><strong>Information Systems Business Analysis</strong><span>George Brown Polytechnic<br>160 Kendal Ave, Toronto, ON<br> September 2026 to August 2027 <br><a href="Sample BA transcript.png" target="_blank" rel="noopener">View transcript</a>
-  </div>
+  <div class="item"><strong>Information Systems Business Analysis</strong><span>George Brown Polytechnic<br>160 Kendal Ave, Toronto, ON<br> September 2026 to August 2027 <br><a href="Sample BA transcript.png" target="_blank" rel="noopener">View transcript</a></span></div>
 
-  <div class="item"><strong>Bachelor of Information Management</strong><span>St. Xavier’s College (Tribhuvan University) <br> Kathmandu, Nepal <br> October 2019 to October 2024 <br><a href="ilovepdf_merged.pdf" target="_blank" rel="noopener">View transcript</a>
-</div>
+  <div class="item"><strong>Bachelor of Information Management</strong><span>St. Xavier’s College (Tribhuvan University) <br> Kathmandu, Nepal <br> October 2019 to October 2024 <br><a href="ilovepdf_merged.pdf" target="_blank" rel="noopener">View transcript</a></span></div>
 
   
   <h3 class="group">Certificates</h3>
@@ -146,11 +174,53 @@ h1{font-size:2.1rem}iframe{height:420px}
 
 <section id="contact">
   <h2>Contact</h2>
+  <p>Phone: +1 (647)-887-1004</p>
   <p>Email: <a href="mailto:bishesh.khadgi@georgebrown.ca">bishesh.khadgi@georgebrown.ca</a></p>
-  <p>GitHub: <a href="https://github.com/sauron432" target="_blank" rel="noopener">github.com/sauron432</a></p>
-  <p>LinkedIn: <a href="https://www.linkedin.com/in/bishesh-khadgi-b884462a3/" target="_blank" rel="noopener">LinkedIn Link</a></p>
+  <p>My Linkedin:<a href="https://www.linkedin.com/in/bishesh-khadgi-b884462a3/" target="_blank" rel="noopener"> LinkedIn</a></p>
 </section>
 </main>
 </div>
+<script>
+(()=>{
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,dark=matchMedia("(prefers-color-scheme:dark)");
+const root=document.documentElement,cv=document.getElementById("bg"),ctx=cv.getContext("2d"),bar=document.getElementById("bar");
+let W,H,pts=[],mouse={x:-999,y:-999},hue=200,target=200,lastY=scrollY;
+function size(){const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0);
+ pts=Array.from({length:Math.min(90,Math.round(W*H/15000))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,z:.3+Math.random()*.9}));}
+function onScroll(){const max=root.scrollHeight-innerHeight,p=max>0?scrollY/max:0;
+ target=200+p*150;bar.style.transform="scaleX("+p+")";
+ const dy=scrollY-lastY;lastY=scrollY;for(const q of pts)q.y-=dy*q.z*.5;
+ if(reduce){hue=target;frame()}}
+function frame(){
+ hue+=(target-hue)*.06;root.style.setProperty("--hue",hue.toFixed(1));
+ ctx.clearRect(0,0,W,H);
+ const l=dark.matches?66:40,a=dark.matches?.6:.5;
+ for(const p of pts){p.x+=p.vx*p.z;p.y+=p.vy*p.z;
+  if(p.x<0)p.x+=W;if(p.x>W)p.x-=W;if(p.y<0)p.y+=H;if(p.y>H)p.y-=H;}
+ for(let i=0;i<pts.length;i++){const p=pts[i];
+  for(let j=i+1;j<pts.length;j++){const q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+   if(d<125){ctx.strokeStyle="hsla("+(hue+p.z*40)+" 75% "+l+"% / "+((1-d/125)*.35)+")";ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}
+  const m=Math.hypot(p.x-mouse.x,p.y-mouse.y);
+  if(m<170){ctx.strokeStyle="hsla("+(hue+60)+" 85% "+l+"% / "+((1-m/170)*.7)+")";ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke();}
+  ctx.fillStyle="hsla("+(hue+p.z*40)+" 75% "+l+"% / "+a+")";ctx.beginPath();ctx.arc(p.x,p.y,.6+p.z*1.6,0,6.283);ctx.fill();}
+ if(!reduce)requestAnimationFrame(frame);}
+size();addEventListener("resize",()=>{size();if(reduce)frame()});
+addEventListener("scroll",onScroll,{passive:true});
+addEventListener("pointermove",e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+document.addEventListener("pointerleave",()=>{mouse.x=mouse.y=-999});
+onScroll();frame();
+document.querySelectorAll("main section").forEach(s=>{s.classList.add("reveal");
+ s.querySelectorAll(".project,.item").forEach((e,i)=>{e.classList.add("reveal");e.style.setProperty("--d",(i%4)*.08+"s")})});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.05,rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
+const links=[...document.querySelectorAll("nav a")],secs=[...document.querySelectorAll("main section")];
+function setActive(){
+ let cur=secs[0];
+ for(const s of secs){if(s.getBoundingClientRect().top<=innerHeight*.4)cur=s}
+ if(innerHeight+scrollY>=root.scrollHeight-4)cur=secs[secs.length-1];
+ links.forEach(a=>a.classList.toggle("active",a.hash==="#"+cur.id));}
+addEventListener("scroll",setActive,{passive:true});addEventListener("resize",setActive);setActive();
+})();
+</script>
 </body>
 </html>
